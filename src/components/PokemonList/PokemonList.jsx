@@ -1,8 +1,10 @@
 
-import { useEffect, useState } from "react";
+/*import { useEffect, useState } from "react";
 import axios from "axios";
+*/
 import './PokemonList.css';
 import Pokemon from "../Pokemon/Pokemon";
+import usePokemonList from "../../hooks/usePokemonList";
 
 function PokemonList(){
 
@@ -12,7 +14,7 @@ function PokemonList(){
     //const [nextUrl ,setNextUrl] = useState('');
     //const [prevUrl ,setPrevUrl] = useState('');
 
-
+  /*
     const [pokemonListState,setPokemonListState] =useState({
         pokemonList :[],
         isLoading : true ,
@@ -21,7 +23,7 @@ function PokemonList(){
         prevUrl : ''
     })
     
-    async function downloadpokemons(){
+    async function downloadpokemons(){                                                            
         // setIsLoading(true);
         setPokemonListState((state)=>({...state,isLoading :true}));
 
@@ -74,17 +76,19 @@ function PokemonList(){
         //setPokemonListState({...pokemonListState,isLoading :false});
 
     }
-
+  */
     /*  useEffect(()=>{
         downloadpokemons();
        },[PokedexUrl]);
     */
-    
+    /*
     useEffect(()=>{
         downloadpokemons();
     },[pokemonListState.PokedexUrl]);
 
+    */
 
+    const [pokemonListState,setPokemonListState] = usePokemonList("https://pokeapi.co/api/v2/pokemon",false);
 
     return (
         <div className="pokemon-list-wrapper">
